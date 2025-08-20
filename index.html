@@ -532,7 +532,7 @@ tr:hover {
         </div>
         <div class="control-group">
           <label>Max Premium ($)</label>
-          <input type="number" id="maxPrem" value="80" min="30" max="150" step="10">
+          <input type="number" id="maxPrem" value="100" min="30" max="100" step="10">
         </div>
       <div class="control-group">
         <label>Target Commission ($/week)</label>
@@ -553,12 +553,12 @@ tr:hover {
         </div>
       </div>
       
-      <div class="premium-focus">
-        <div class="focus-label">🎯 Focus Range:</div>
-        <button class="btn btn-sm btn-primary" onclick="setPremiumRange(30, 80)">$30-80</button>
-        <button class="btn btn-sm btn-secondary" onclick="setPremiumRange(30, 150)">$30-150</button>
-        <button class="btn btn-sm btn-outline" onclick="setPremiumRange(50, 100)">$50-100</button>
-      </div>
+              <div class="premium-focus">
+          <div class="focus-label">🎯 Focus Range:</div>
+          <button class="btn btn-sm btn-primary" onclick="setPremiumRange(30, 80)">$30-80</button>
+          <button class="btn btn-sm btn-secondary" onclick="setPremiumRange(30, 100)">$30-100</button>
+          <button class="btn btn-sm btn-outline" onclick="setPremiumRange(50, 100)">$50-100</button>
+        </div>
     
     <div class="goal-calculator">
       <h3>🎯 Goal Calculator</h3>
@@ -583,7 +583,7 @@ tr:hover {
       <div class="summary-panel">
         <h3>📊 Summary Statistics</h3>
         <div class="summary-focus">
-          <div class="focus-badge">🎯 Focus: $30-80 Premium Range</div>
+          <div class="focus-badge">🎯 Focus: $30-100 Premium Range</div>
           <div class="focus-description">Most sales occur in this range</div>
         </div>
         <div class="summary-grid">
@@ -864,116 +864,6 @@ tr:hover {
 <tr data-prem='100' data-tier='Level/SI'><td>$100</td><td>RNA</td><td>Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>105.0</td><td>1260.0</td><td>[0-9]*</td></tr>
 <tr data-prem='100' data-tier='Level/SI'><td>$100</td><td>AMAM</td><td>Immediate (80–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>110.0</td><td>1320.0</td><td>[0-9]*</td></tr>
 <tr data-prem='100' data-tier='Level/SI'><td>$100</td><td>Mutual of Omaha</td><td>Living Promise Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>85.0</td><td>1020.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='GI'><td>$110</td><td>Corebridge</td><td>Guaranteed Issue</td><td><span class='badge tier-gi'>GI</span></td><td>105.0</td><td>1386.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>Aetna</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>134.0</td><td>1768.8</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>AMAM</td><td>ROP/Graded (0–79)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>130.0</td><td>1716.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>AMAM</td><td>ROP/Graded (80–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>110.0</td><td>1452.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>Corebridge</td><td>Graded (SimpliNow Legacy)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>107.0</td><td>1412.4</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>RNA</td><td>Graded (50–75)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>95.0</td><td>1254.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>Liberty</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>90.0</td><td>1188.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>Transamerica</td><td>Easy Solution (Graded)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>93.0</td><td>1227.6</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>RNA</td><td>Graded (76–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1122.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>Mutual of Omaha</td><td>Living Promise Graded (45–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1122.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Graded/Modified'><td>$110</td><td>RNA</td><td>Graded (81–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>75.0</td><td>990.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Corebridge</td><td>Level (SimpliNow Legacy Max)</td><td><span class='badge tier-level'>Level/SI</span></td><td>152.0</td><td>2006.4</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Liberty</td><td>Preferred (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>1914.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Liberty</td><td>Standard (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>135.0</td><td>1782.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Aetna</td><td>Level (Std/Pref/Super Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>144.0</td><td>1900.8</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Americo</td><td>Eagle Premier Level (60–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>130.0</td><td>1716.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Transamerica</td><td>Immediate Solution (Std/Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>138.0</td><td>1821.6</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>RNA</td><td>Level (50–75)</td><td><span class='badge tier-level'>Level/SI</span></td><td>140.0</td><td>1848.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>AMAM</td><td>Immediate (0–79)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>1914.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Americo</td><td>Eagle Premier Level (50–59)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1518.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Americo</td><td>Eagle Premier Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1518.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>RNA</td><td>Level (76–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>1650.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Mutual of Omaha</td><td>Living Promise Level (45–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>1650.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>AMAM</td><td>Immediate (80–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>110.0</td><td>1452.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>RNA</td><td>Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>105.0</td><td>1386.0</td><td>[0-9]*</td></tr>
-<tr data-prem='110' data-tier='Level/SI'><td>$110</td><td>Mutual of Omaha</td><td>Living Promise Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>85.0</td><td>1122.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='GI'><td>$120</td><td>Corebridge</td><td>Guaranteed Issue</td><td><span class='badge tier-gi'>GI</span></td><td>105.0</td><td>1512.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>Aetna</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>134.0</td><td>1929.6</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>AMAM</td><td>ROP/Graded (0–79)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>130.0</td><td>1872.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>Corebridge</td><td>Graded (SimpliNow Legacy)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>107.0</td><td>1540.8</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>AMAM</td><td>ROP/Graded (80–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>110.0</td><td>1584.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>Liberty</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>90.0</td><td>1296.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>Transamerica</td><td>Easy Solution (Graded)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>93.0</td><td>1339.2</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>RNA</td><td>Graded (50–75)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>95.0</td><td>1368.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>RNA</td><td>Graded (76–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1224.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>Mutual of Omaha</td><td>Living Promise Graded (45–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1224.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Graded/Modified'><td>$120</td><td>RNA</td><td>Graded (81–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>75.0</td><td>1080.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Corebridge</td><td>Level (SimpliNow Legacy Max)</td><td><span class='badge tier-level'>Level/SI</span></td><td>152.0</td><td>2188.8</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Liberty</td><td>Preferred (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2088.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Aetna</td><td>Level (Std/Pref/Super Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>144.0</td><td>2073.6</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>RNA</td><td>Level (50–75)</td><td><span class='badge tier-level'>Level/SI</span></td><td>140.0</td><td>2016.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>AMAM</td><td>Immediate (0–79)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2088.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Liberty</td><td>Standard (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>135.0</td><td>1944.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Americo</td><td>Eagle Premier Level (60–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>130.0</td><td>1872.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Transamerica</td><td>Immediate Solution (Std/Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>138.0</td><td>1987.2</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>RNA</td><td>Level (76–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>1800.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Mutual of Omaha</td><td>Living Promise Level (45–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>1800.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Americo</td><td>Eagle Premier Level (50–59)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1656.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Americo</td><td>Eagle Premier Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1656.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>RNA</td><td>Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>105.0</td><td>1512.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>AMAM</td><td>Immediate (80–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>110.0</td><td>1584.0</td><td>[0-9]*</td></tr>
-<tr data-prem='120' data-tier='Level/SI'><td>$120</td><td>Mutual of Omaha</td><td>Living Promise Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>85.0</td><td>1224.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='GI'><td>$130</td><td>Corebridge</td><td>Guaranteed Issue</td><td><span class='badge tier-gi'>GI</span></td><td>105.0</td><td>1638.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>Aetna</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>134.0</td><td>2090.4</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>AMAM</td><td>ROP/Graded (0–79)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>130.0</td><td>2028.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>Corebridge</td><td>Graded (SimpliNow Legacy)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>107.0</td><td>1669.2</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>AMAM</td><td>ROP/Graded (80–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>110.0</td><td>1716.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>Transamerica</td><td>Easy Solution (Graded)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>93.0</td><td>1450.8</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>RNA</td><td>Graded (50–75)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>95.0</td><td>1482.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>Liberty</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>90.0</td><td>1404.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>RNA</td><td>Graded (76–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1326.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>Mutual of Omaha</td><td>Living Promise Graded (45–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1326.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Graded/Modified'><td>$130</td><td>RNA</td><td>Graded (81–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>75.0</td><td>1170.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Corebridge</td><td>Level (SimpliNow Legacy Max)</td><td><span class='badge tier-level'>Level/SI</span></td><td>152.0</td><td>2371.2</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Liberty</td><td>Preferred (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2262.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Liberty</td><td>Standard (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>135.0</td><td>2106.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Aetna</td><td>Level (Std/Pref/Super Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>144.0</td><td>2246.4</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Americo</td><td>Eagle Premier Level (60–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>130.0</td><td>2028.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Transamerica</td><td>Immediate Solution (Std/Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>138.0</td><td>2152.8</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>RNA</td><td>Level (50–75)</td><td><span class='badge tier-level'>Level/SI</span></td><td>140.0</td><td>2184.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>AMAM</td><td>Immediate (0–79)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2262.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Americo</td><td>Eagle Premier Level (50–59)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1794.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Americo</td><td>Eagle Premier Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1794.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>RNA</td><td>Level (76–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>1950.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Mutual of Omaha</td><td>Living Promise Level (45–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>1950.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>AMAM</td><td>Immediate (80–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>110.0</td><td>1716.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>RNA</td><td>Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>105.0</td><td>1638.0</td><td>[0-9]*</td></tr>
-<tr data-prem='130' data-tier='Level/SI'><td>$130</td><td>Mutual of Omaha</td><td>Living Promise Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>85.0</td><td>1326.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='GI'><td>$140</td><td>Corebridge</td><td>Guaranteed Issue</td><td><span class='badge tier-gi'>GI</span></td><td>105.0</td><td>1764.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>Aetna</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>134.0</td><td>2251.2</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>AMAM</td><td>ROP/Graded (0–79)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>130.0</td><td>2184.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>Corebridge</td><td>Graded (SimpliNow Legacy)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>107.0</td><td>1797.6</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>AMAM</td><td>ROP/Graded (80–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>110.0</td><td>1848.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>Liberty</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>90.0</td><td>1512.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>Transamerica</td><td>Easy Solution (Graded)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>93.0</td><td>1562.4</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>RNA</td><td>Graded (50–75)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>95.0</td><td>1596.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>RNA</td><td>Graded (76–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1428.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>RNA</td><td>Graded (81–85)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>75.0</td><td>1260.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Graded/Modified'><td>$140</td><td>Mutual of Omaha</td><td>Living Promise Graded (45–80)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>85.0</td><td>1428.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Corebridge</td><td>Level (SimpliNow Legacy Max)</td><td><span class='badge tier-level'>Level/SI</span></td><td>152.0</td><td>2553.6</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Liberty</td><td>Preferred (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2436.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Liberty</td><td>Standard (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>135.0</td><td>2268.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Aetna</td><td>Level (Std/Pref/Super Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>144.0</td><td>2419.2</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Americo</td><td>Eagle Premier Level (60–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>130.0</td><td>2184.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Transamerica</td><td>Immediate Solution (Std/Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>138.0</td><td>2318.4</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>RNA</td><td>Level (50–75)</td><td><span class='badge tier-level'>Level/SI</span></td><td>140.0</td><td>2352.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>RNA</td><td>Level (76–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>2100.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Mutual of Omaha</td><td>Living Promise Level (45–80)</td><td><span class='badge tier-level'>Level/SI</span></td><td>125.0</td><td>2100.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>AMAM</td><td>Immediate (0–79)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2436.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Americo</td><td>Eagle Premier Level (50–59)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1932.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Americo</td><td>Eagle Premier Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>115.0</td><td>1932.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>RNA</td><td>Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>105.0</td><td>1764.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>AMAM</td><td>Immediate (80–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>110.0</td><td>1848.0</td><td>[0-9]*</td></tr>
-<tr data-prem='140' data-tier='Level/SI'><td>$140</td><td>Mutual of Omaha</td><td>Living Promise Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>85.0</td><td>1428.0</td><td>[0-9]*</td></tr>
-<tr data-prem='150' data-tier='GI'><td>$150</td><td>Corebridge</td><td>Guaranteed Issue</td><td><span class='badge tier-gi'>GI</span></td><td>105.0</td><td>1890.0</td><td>[0-9]*</td></tr>
-<tr data-prem='150' data-tier='Graded/Modified'><td>$150</td><td>Aetna</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>134.0</td><td>2412.0</td><td>[0-9]*</td></tr>
-<tr data-prem='150' data-tier='Graded/Modified'><td>$150</td><td>AMAM</td><td>ROP/Graded (0–79)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>130.0</td><td>2340.0</td><td>[0-9]*</td></tr>
-<tr data-prem='150' data-tier='Level/SI'><td>$150</td><td>Corebridge</td><td>Level (SimpliNow Legacy Max)</td><td><span class='badge tier-level'>Level/SI</span></td><td>152.0</td><td>2736.0</td><td>[0-9]*</td></tr>
-<tr data-prem='150' data-tier='Level/SI'><td>$150</td><td>Liberty</td><td>Preferred (SI)</td><td><span class='badge tier-level'>Level/SI</span></td><td>145.0</td><td>2610.0</td><td>[0-9]*</td></tr>
-<tr data-prem='150' data-tier='Level/SI'><td>$150</td><td>Aetna</td><td>Level (Std/Pref/Super Pref)</td><td><span class='badge tier-level'>Level/SI</span></td><td>144.0</td><td>2592.0</td><td>[0-9]*</td></tr>
   </tbody>
 </table>
       </div>
@@ -1562,7 +1452,7 @@ function setPremiumRange(min, max) {
 
 function resetFilters() {
   minPrem.value = 30;
-  maxPrem.value = 80;
+  maxPrem.value = 100;
   tierSel.value = '';
   search.value = '';
   goalAmount.value = 10000;
