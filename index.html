@@ -473,6 +473,141 @@ tr:hover {
   font-size: 12px;
   font-weight: 600;
 }
+
+/* Tier Grouping Styles */
+.table-controls {
+  background: white;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e9ecef;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.view-toggle .btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.view-toggle .btn.active {
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+}
+
+.tier-group {
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.tier-group-header {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  padding: 20px;
+  border-bottom: 2px solid #90caf9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tier-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tier-group-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tier-group-badge.gi {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+}
+
+.tier-group-badge.graded {
+  background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+  color: white;
+}
+
+.tier-group-badge.level {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: white;
+}
+
+.tier-group-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: #1976d2;
+}
+
+.tier-group-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tier-group-stat-value {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.tier-group-stat-label {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.tier-group-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tier-group-table th {
+  background: #f8f9fa;
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #e9ecef;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tier-group-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f3f4;
+  vertical-align: middle;
+}
+
+.tier-group-table tr:hover {
+  background: #f8f9fa;
+}
+
+.tier-group-table .badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
 @media (max-width: 768px) {
   .controls-section {
     flex-direction: column;
@@ -643,19 +778,27 @@ tr:hover {
       </div>
       
       <div class="table-container">
-<table id="tbl">
-  <thead>
-    <tr>
-              <th data-key="premium" data-sort="number">Premium</th>
-              <th data-key="carrier" data-sort="string">Carrier</th>
-              <th data-key="plan" data-sort="string">Plan</th>
-              <th data-key="tier" data-sort="string">Tier</th>
-              <th data-key="comp" data-sort="number">Comp %</th>
-              <th data-key="commission" data-sort="number">$/Policy</th>
-              <th data-key="policies" data-sort="number">Policies Needed</th>
-    </tr>
-  </thead>
-  <tbody>
+        <div class="table-controls">
+          <div class="view-toggle">
+            <button class="btn btn-sm btn-primary active" onclick="setViewMode('normal')" id="normalViewBtn">📋 Normal View</button>
+            <button class="btn btn-sm btn-secondary" onclick="setViewMode('grouped')" id="groupedViewBtn">🏷️ Grouped by Tier</button>
+          </div>
+        </div>
+        
+        <div id="normalTableView">
+          <table id="tbl">
+            <thead>
+              <tr>
+                <th data-key="premium" data-sort="number">Premium</th>
+                <th data-key="carrier" data-sort="string">Carrier</th>
+                <th data-key="plan" data-sort="string">Plan</th>
+                <th data-key="tier" data-sort="string">Tier</th>
+                <th data-key="comp" data-sort="number">Comp %</th>
+                <th data-key="commission" data-sort="number">$/Policy</th>
+                <th data-key="policies" data-sort="number">Policies Needed</th>
+              </tr>
+            </thead>
+            <tbody>
 <tr data-prem='30' data-tier='GI'><td>$30</td><td>Corebridge</td><td>Guaranteed Issue</td><td><span class='badge tier-gi'>GI</span></td><td>105.0</td><td>378.0</td><td>[0-9]*</td></tr>
 <tr data-prem='30' data-tier='Graded/Modified'><td>$30</td><td>Aetna</td><td>Modified</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>134.0</td><td>482.4</td><td>[0-9]*</td></tr>
 <tr data-prem='30' data-tier='Graded/Modified'><td>$30</td><td>AMAM</td><td>ROP/Graded (0–79)</td><td><span class='badge tier-graded'>Graded/Modified</span></td><td>130.0</td><td>468.0</td><td>[0-9]*</td></tr>
@@ -866,6 +1009,13 @@ tr:hover {
 <tr data-prem='100' data-tier='Level/SI'><td>$100</td><td>Mutual of Omaha</td><td>Living Promise Level (81–85)</td><td><span class='badge tier-level'>Level/SI</span></td><td>85.0</td><td>1020.0</td><td>[0-9]*</td></tr>
   </tbody>
 </table>
+        </div>
+        
+        <div id="groupedTableView" style="display: none;">
+          <div id="tierGroups">
+            <!-- Tier groups will be populated by JavaScript -->
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -889,6 +1039,7 @@ function initializeData() {
   allRows = Array.from(tbody.querySelectorAll('tr'));
   recalcPoliciesForTarget();
   filterRows();
+  updateTierGroups();
 }
 
 function filterRows() {
@@ -1623,6 +1774,126 @@ function filterRows() {
   
   updateSummaryStats();
   generateCarrierReport();
+  updateTierGroups();
+}
+
+// Tier Grouping Functions
+function setViewMode(mode) {
+  const normalView = document.getElementById('normalTableView');
+  const groupedView = document.getElementById('groupedTableView');
+  const normalBtn = document.getElementById('normalViewBtn');
+  const groupedBtn = document.getElementById('groupedViewBtn');
+  
+  if (mode === 'normal') {
+    normalView.style.display = 'block';
+    groupedView.style.display = 'none';
+    normalBtn.classList.add('active');
+    groupedBtn.classList.remove('active');
+  } else {
+    normalView.style.display = 'none';
+    groupedView.style.display = 'block';
+    normalBtn.classList.remove('active');
+    groupedBtn.classList.add('active');
+    updateTierGroups();
+  }
+}
+
+function updateTierGroups() {
+  const visibleRows = allRows.filter(r => r.style.display !== 'none');
+  const tierGroups = {};
+  
+  // Group visible rows by tier
+  visibleRows.forEach(row => {
+    const tier = row.getAttribute('data-tier');
+    if (!tierGroups[tier]) {
+      tierGroups[tier] = [];
+    }
+    tierGroups[tier].push(row);
+  });
+  
+  // Generate tier group HTML
+  const tierGroupsContainer = document.getElementById('tierGroups');
+  tierGroupsContainer.innerHTML = '';
+  
+  // Define tier order and colors
+  const tierOrder = ['Level/SI', 'Graded/Modified', 'GI'];
+  const tierColors = {
+    'Level/SI': 'level',
+    'Graded/Modified': 'graded',
+    'GI': 'gi'
+  };
+  
+  tierOrder.forEach(tier => {
+    if (tierGroups[tier] && tierGroups[tier].length > 0) {
+      const groupRows = tierGroups[tier];
+      const groupStats = calculateTierStats(groupRows);
+      
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'tier-group';
+      groupDiv.innerHTML = `
+        <div class="tier-group-header">
+          <div class="tier-group-title">
+            <span class="tier-group-badge ${tierColors[tier]}">${tier}</span>
+            <span style="font-weight: 600; color: #1976d2;">${groupRows.length} Plans</span>
+          </div>
+          <div class="tier-group-stats">
+            <div class="tier-group-stat">
+              <div class="tier-group-stat-value">${groupStats.avgCommission}</div>
+              <div class="tier-group-stat-label">Avg $/Policy</div>
+            </div>
+            <div class="tier-group-stat">
+              <div class="tier-group-stat-value">${groupStats.minPolicies}</div>
+              <div class="tier-group-stat-label">Min Policies</div>
+            </div>
+            <div class="tier-group-stat">
+              <div class="tier-group-stat-value">${groupStats.maxCommission}</div>
+              <div class="tier-group-stat-label">Max $/Policy</div>
+            </div>
+          </div>
+        </div>
+        <table class="tier-group-table">
+          <thead>
+            <tr>
+              <th>Premium</th>
+              <th>Carrier</th>
+              <th>Plan</th>
+              <th>Comp %</th>
+              <th>$/Policy</th>
+              <th>Policies Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${groupRows.map(row => `
+              <tr>
+                <td>${row.children[0].textContent}</td>
+                <td>${row.children[1].textContent}</td>
+                <td>${row.children[2].textContent}</td>
+                <td>${row.children[4].textContent}</td>
+                <td>${row.children[5].textContent}</td>
+                <td>${row.children[6].textContent}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      tierGroupsContainer.appendChild(groupDiv);
+    }
+  });
+}
+
+function calculateTierStats(rows) {
+  const commissions = rows.map(row => parseFloat(row.children[5].textContent.replace(/[$,]/g, '')));
+  const policies = rows.map(row => parseInt(row.children[6].textContent));
+  
+  const avgCommission = Math.round(commissions.reduce((sum, c) => sum + c, 0) / commissions.length);
+  const minPolicies = Math.min(...policies);
+  const maxCommission = Math.max(...commissions);
+  
+  return {
+    avgCommission: `$${avgCommission.toLocaleString()}`,
+    minPolicies: minPolicies.toLocaleString(),
+    maxCommission: `$${maxCommission.toLocaleString()}`
+  };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
