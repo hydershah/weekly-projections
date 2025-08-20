@@ -38,13 +38,24 @@ body {
 }
 .controls-section {
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  padding: 30px;
-  border-bottom: 1px solid #dee2e6;
+  padding: 35px;
+  border-bottom: 2px solid #dee2e6;
   display: flex;
-  gap: 30px;
+  gap: 40px;
   align-items: flex-start;
   flex-wrap: wrap;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.controls-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
 }
 .controls {
   display: flex;
@@ -52,6 +63,11 @@ body {
   flex-wrap: wrap;
   flex: 1;
   align-items: flex-end;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+  border: 1px solid #e9ecef;
 }
 
 .premium-focus {
@@ -93,6 +109,12 @@ body {
   min-width: 160px;
   flex: 1;
   max-width: 200px;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.control-group:hover {
+  transform: translateY(-2px);
 }
 .control-group label {
   display: block;
@@ -105,46 +127,109 @@ body {
 }
 .control-group input, .control-group select {
   width: 100%;
-  padding: 12px;
+  padding: 14px 16px;
   border: 2px solid #e9ecef;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 14px;
-  transition: border-color 0.3s;
+  transition: all 0.3s ease;
+  background: #fafbfc;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
 }
+
 .control-group input:focus, .control-group select:focus {
   outline: none;
   border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), inset 0 1px 3px rgba(0,0,0,0.05);
+  transform: translateY(-1px);
 }
 .goal-calculator {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e9ecef;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px;
+  border-radius: 16px;
+  border: none;
   min-width: 400px;
   max-width: 600px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
   flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.goal-calculator::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
 }
 .goal-calculator h3 {
-  margin: 0 0 15px 0;
-  color: #495057;
-  font-size: 1.1em;
+  margin: 0 0 20px 0;
+  color: white;
+  font-size: 1.3em;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
 }
 .goal-input {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 10px;
+  gap: 15px;
   margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
 }
+
 .goal-input input {
   flex: 1;
-  padding: 10px;
-  border: 2px solid #e9ecef;
-  border-radius: 6px;
-  font-size: 14px;
+  padding: 16px 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  font-size: 16px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  color: #495057;
+  font-weight: 600;
 }
-.goal-input .btn { white-space: nowrap; min-width: 120px; height: 42px; }
+
+.goal-input input:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.8);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+.goal-input .btn { 
+  white-space: nowrap; 
+  min-width: 140px; 
+  height: 50px; 
+  background: rgba(255,255,255,0.95);
+  color: #667eea;
+  border: 2px solid rgba(255,255,255,0.8);
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.goal-input .btn:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+}
 .goal-result {
   background: #e8f5e8;
   padding: 15px;
@@ -264,23 +349,47 @@ tr:hover {
 }
 .quick-actions {
   display: flex;
-  gap: 12px;
+  gap: 15px;
   flex-wrap: wrap;
   align-items: flex-start;
   flex-shrink: 0;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+  border: 1px solid #e9ecef;
+  margin-top: 20px;
 }
 .btn {
-  padding: 12px 24px;
+  padding: 14px 28px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
+  font-weight: 700;
+  transition: all 0.3s ease;
   text-decoration: none;
   display: inline-block;
   text-align: center;
   font-size: 14px;
-  min-width: 100px;
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
 }
 .btn-primary {
   background: #667eea;
@@ -288,7 +397,8 @@ tr:hover {
 }
 .btn-primary:hover {
   background: #5a6fd8;
-  transform: translateY(-1px);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
 }
 .btn-secondary {
   background: #6c757d;
@@ -296,6 +406,8 @@ tr:hover {
 }
 .btn-secondary:hover {
   background: #5a6268;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
 }
 .btn-success {
   background: #28a745;
@@ -303,6 +415,8 @@ tr:hover {
 }
 .btn-success:hover {
   background: #218838;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
 }
 .btn-info {
   background: #17a2b8;
@@ -310,6 +424,8 @@ tr:hover {
 }
 .btn-info:hover {
   background: #138496;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
 }
 .summary-panel {
   background: white;
@@ -655,19 +771,15 @@ tr:hover {
 <body>
 <div class="container">
   <div class="header">
-<h1>Final Expense — $10k/week Planner</h1>
+<h1>Weekly Projections</h1>
     <p>Enhanced projection and calculation tool for insurance agents</p>
   </div>
   
   <div class="controls-section">
-    <div class="controls">
-              <div class="control-group">
-          <label>Min Premium ($)</label>
-          <input type="number" id="minPrem" value="30" min="30" max="150" step="10">
-        </div>
+          <div class="controls">
         <div class="control-group">
-          <label>Max Premium ($)</label>
-          <input type="number" id="maxPrem" value="100" min="30" max="100" step="10">
+          <label>Best Option Premium ($)</label>
+          <input type="number" id="bestOptionPrem" value="80" min="30" max="100" step="10">
         </div>
       <div class="control-group">
         <label>Target Commission ($/week)</label>
@@ -688,12 +800,12 @@ tr:hover {
         </div>
       </div>
       
-              <div class="premium-focus">
-          <div class="focus-label">🎯 Focus Range:</div>
-          <button class="btn btn-sm btn-primary" onclick="setPremiumRange(30, 80)">$30-80</button>
-          <button class="btn btn-sm btn-secondary" onclick="setPremiumRange(30, 100)">$30-100</button>
-          <button class="btn btn-sm btn-outline" onclick="setPremiumRange(50, 100)">$50-100</button>
-        </div>
+    <div class="quick-actions">
+      <button class="btn btn-secondary" onclick="showBestOptions()">Best Options</button>
+      <button class="btn btn-success" onclick="exportData()">Export Data</button>
+      <button class="btn btn-info" onclick="exportCarrierReport()">Export Carrier Report</button>
+      <button class="btn btn-primary" onclick="resetFilters()">Reset</button>
+    </div>
     
     <div class="goal-calculator">
       <h3>🎯 Goal Calculator</h3>
@@ -705,21 +817,14 @@ tr:hover {
         <div id="goalText"></div>
       </div>
     </div>
-    
-    <div class="quick-actions">
-      <button class="btn btn-secondary" onclick="showBestOptions()">Best Options</button>
-      <button class="btn btn-success" onclick="exportData()">Export Data</button>
-      <button class="btn btn-info" onclick="exportCarrierReport()">Export Carrier Report</button>
-      <button class="btn btn-primary" onclick="resetFilters()">Reset</button>
-    </div>
   </div>
   
   <div class="main-content">
       <div class="summary-panel">
         <h3>📊 Summary Statistics</h3>
         <div class="summary-focus">
-          <div class="focus-badge">🎯 Focus: $30-100 Premium Range</div>
-          <div class="focus-description">Most sales occur in this range</div>
+          <div class="focus-badge">🎯 Best Option Premium</div>
+          <div class="focus-description">Showing options for selected premium</div>
         </div>
         <div class="summary-grid">
           <div class="summary-item">
@@ -751,11 +856,11 @@ tr:hover {
             </div>
             <div class="carrier-summary-item">
               <div id="avgPoliciesPerCarrier" class="carrier-summary-value">0</div>
-              <div class="carrier-summary-label">Avg Policies/Carrier</div>
+              <div class="carrier-summary-label">Avg Premiums/Carrier</div>
             </div>
             <div class="carrier-summary-item">
               <div id="bestCarrier" class="carrier-summary-value">-</div>
-              <div class="carrier-summary-label">Best Carrier</div>
+              <div class="carrier-summary-label">Best Premium</div>
             </div>
           </div>
           <div class="carrier-table-container">
@@ -763,11 +868,11 @@ tr:hover {
               <thead>
                 <tr>
                   <th>Carrier</th>
-                  <th>Plans</th>
+                  <th>Premiums</th>
                   <th>Avg Commission</th>
                   <th>Min Policies</th>
                   <th>Max Commission</th>
-                  <th>Best Plan</th>
+                  <th>Best Premium</th>
                 </tr>
               </thead>
               <tbody id="carrierTableBody">
@@ -1022,8 +1127,7 @@ tr:hover {
 </div>
 
 <script>
-const minPrem = document.getElementById('minPrem');
-const maxPrem = document.getElementById('maxPrem');
+const bestOptionPrem = document.getElementById('bestOptionPrem');
 const tierSel = document.getElementById('tier');
 const search = document.getElementById('search');
 const tbody = document.querySelector('#tbl tbody');
@@ -1043,8 +1147,7 @@ function initializeData() {
 }
 
 function filterRows() {
-  const minV = parseInt(minPrem.value || 30);
-  const maxV = parseInt(maxPrem.value || 150);
+  const bestPrem = parseInt(bestOptionPrem.value || 80);
   const tierV = tierSel.value;
   const q = (search.value || '').toLowerCase();
   
@@ -1059,7 +1162,7 @@ function filterRows() {
     const commission = parseFloat(tr.children[5].textContent.replace(/[$,]/g, ''));
     const policies = parseInt(tr.children[6].textContent);
     
-    const show = prem >= minV && prem <= maxV
+    const show = prem === bestPrem
       && (!tierV || tier === tierV)
       && (!q || text.indexOf(q) !== -1);
     
@@ -1595,15 +1698,13 @@ function exportCarrierReport() {
   }
 }
 
-function setPremiumRange(min, max) {
-  minPrem.value = min;
-  maxPrem.value = max;
+function setPremiumRange(premium) {
+  bestOptionPrem.value = premium;
   filterRows();
 }
 
 function resetFilters() {
-  minPrem.value = 30;
-  maxPrem.value = 100;
+  bestOptionPrem.value = 80;
   tierSel.value = '';
   search.value = '';
   goalAmount.value = 10000;
@@ -1622,7 +1723,7 @@ function resetFilters() {
   generateCarrierReport();
 }
 
-[minPrem, maxPrem, tierSel, search].forEach(el => {
+[bestOptionPrem, tierSel, search].forEach(el => {
   el.addEventListener('input', filterRows);
 });
 
@@ -1683,52 +1784,52 @@ function generateCarrierReport() {
   
   visibleRows.forEach(row => {
     const carrier = row.children[1].textContent.trim();
-    const plan = row.children[2].textContent.trim();
+    const premium = parseFloat(row.children[0].textContent.replace('$', ''));
     const commission = parseFloat(row.children[5].textContent.replace(/[$,]/g, ''));
     const policies = parseInt(row.children[6].textContent);
     
     if (!carrierData[carrier]) {
       carrierData[carrier] = {
-        plans: [],
+        premiums: [],
         commissions: [],
         policies: [],
-        bestPlan: null,
+        bestPremium: null,
         bestCommission: 0
       };
     }
     
-    carrierData[carrier].plans.push(plan);
+    carrierData[carrier].premiums.push(premium);
     carrierData[carrier].commissions.push(commission);
     carrierData[carrier].policies.push(policies);
     
     if (commission > carrierData[carrier].bestCommission) {
       carrierData[carrier].bestCommission = commission;
-      carrierData[carrier].bestPlan = plan;
+      carrierData[carrier].bestPremium = premium;
     }
   });
   
   // Calculate carrier statistics
   const carriers = Object.keys(carrierData);
   const totalCarriers = carriers.length;
-  const avgPoliciesPerCarrier = totalCarriers > 0 ? 
-    Math.round(carriers.reduce((sum, carrier) => sum + Math.min(...carrierData[carrier].policies), 0) / totalCarriers) : 0;
+  const avgPremiumsPerCarrier = totalCarriers > 0 ? 
+    Math.round(carriers.reduce((sum, carrier) => sum + carrierData[carrier].premiums.length, 0) / totalCarriers) : 0;
   
-  // Find best carrier (lowest average policies needed)
-  let bestCarrier = '-';
-  let bestCarrierAvgPolicies = Infinity;
+  // Find best premium (highest commission)
+  let bestPremium = '-';
+  let bestCommission = 0;
   
   carriers.forEach(carrier => {
-    const avgPolicies = Math.round(carrierData[carrier].policies.reduce((sum, p) => sum + p, 0) / carrierData[carrier].policies.length);
-    if (avgPolicies < bestCarrierAvgPolicies) {
-      bestCarrierAvgPolicies = avgPolicies;
-      bestCarrier = carrier;
+    const data = carrierData[carrier];
+    if (data.bestCommission > bestCommission) {
+      bestCommission = data.bestCommission;
+      bestPremium = `$${data.bestPremium}`;
     }
   });
   
   // Update summary values
   document.getElementById('totalCarriers').textContent = totalCarriers;
-  document.getElementById('avgPoliciesPerCarrier').textContent = avgPoliciesPerCarrier;
-  document.getElementById('bestCarrier').textContent = bestCarrier;
+  document.getElementById('avgPoliciesPerCarrier').textContent = avgPremiumsPerCarrier;
+  document.getElementById('bestCarrier').textContent = bestPremium;
   
   // Generate carrier table
   const carrierTableBody = document.getElementById('carrierTableBody');
@@ -1739,43 +1840,22 @@ function generateCarrierReport() {
     const avgCommission = Math.round(data.commissions.reduce((sum, c) => sum + c, 0) / data.commissions.length);
     const minPolicies = Math.min(...data.policies);
     const maxCommission = Math.max(...data.commissions);
+    const avgPremium = Math.round(data.premiums.reduce((sum, p) => sum + p, 0) / data.premiums.length);
     
     const row = document.createElement('tr');
     row.innerHTML = `
       <td class="carrier-name">${carrier}</td>
-      <td>${data.plans.length}</td>
+      <td>${data.premiums.length}</td>
       <td>$${avgCommission.toLocaleString()}</td>
       <td>${minPolicies}</td>
       <td>$${maxCommission.toLocaleString()}</td>
-      <td><span class="best-plan">${data.bestPlan}</span></td>
+      <td><span class="best-plan">$${data.bestPremium}</span></td>
     `;
     carrierTableBody.appendChild(row);
   });
 }
 
-function filterRows() {
-  const minPremVal = parseFloat(minPrem.value);
-  const maxPremVal = parseFloat(maxPrem.value);
-  const tierVal = tierSel.value;
-  const searchVal = search.value.toLowerCase();
-  
-  allRows.forEach(row => {
-    const premium = parseFloat(row.children[0].textContent.replace('$', ''));
-    const tier = row.getAttribute('data-tier');
-    const carrier = row.children[1].textContent.toLowerCase();
-    const plan = row.children[2].textContent.toLowerCase();
-    
-    const premiumMatch = premium >= minPremVal && premium <= maxPremVal;
-    const tierMatch = !tierVal || tier === tierVal;
-    const searchMatch = !searchVal || carrier.includes(searchVal) || plan.includes(searchVal);
-    
-    row.style.display = premiumMatch && tierMatch && searchMatch ? '' : 'none';
-  });
-  
-  updateSummaryStats();
-  generateCarrierReport();
-  updateTierGroups();
-}
+
 
 // Tier Grouping Functions
 function setViewMode(mode) {
