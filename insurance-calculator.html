@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Policy Calculator - $10K Target</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .control-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .control-group select,
+        .control-group input {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .control-group select:focus,
+        .control-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .target-section {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .target-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .target-input input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .results {
+            padding: 30px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .summary-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #e8f4fd !important;
+            font-weight: 600;
+        }
+
+        .premium-30 { background: #ffe6e6; }
+        .premium-40 { background: #fff2e6; }
+        .premium-50 { background: #e6f7ff; }
+        .premium-80 { background: #e6ffe6; }
+
+        .policies-needed {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .commission {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-chip {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-chip .remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .action-row {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #667eea;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .btn:hover { opacity: 0.95; }
+        .btn-secondary { background: #6c757d; }
+        .btn-success { background: #28a745; }
+
+        .projection-panel {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .projection-panel h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .projection-sub {
+            color: #6c757d;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .projection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+        .projection-card {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+        .proj-label { color: #6c757d; font-size: 0.85rem; margin-bottom: 6px; }
+        .proj-value { font-size: 1.6rem; font-weight: 700; color: #667eea; }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .control-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Insurance Policy Calculator</h1>
+            <p>Calculate how many policies you need to reach your target commission</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-row">
+                <div class="control-group">
+                    <label for="carrierFilter">Filter by Carrier</label>
+                    <select id="carrierFilter">
+                        <option value="">All Carriers</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="planFilter">Filter by Plan Type</label>
+                    <select id="planFilter">
+                        <option value="">All Plans</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="premiumFilter">Filter by Premium</label>
+                    <select id="premiumFilter">
+                        <option value="">All Premiums</option>
+                        <option value="30">$30</option>
+                        <option value="40">$40</option>
+                        <option value="50">$50</option>
+                        <option value="80">$80</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="target-section">
+                <h3>Target Commission Calculator</h3>
+                <div class="target-input">
+                    <div class="control-group" style="flex: 1;">
+                        <label for="targetCommission">Target Commission Amount ($)</label>
+                        <input type="number" id="targetCommission" value="10000" min="1000" step="1000">
+                    </div>
+                    <button class="calculate-btn" onclick="calculateTargetPolicies()">Calculate</button>
+                </div>
+            </div>
+
+            <div class="projection-panel" id="projectionPanel" style="display:none">
+                <h3>Projections</h3>
+                <div class="projection-sub">Based on the best available option for your target</div>
+                <div class="projection-grid">
+                    <div class="projection-card">
+                        <div class="proj-label">Daily</div>
+                        <div class="proj-value" id="projDaily">$0 (0)</div>
+                    </div>
+                    <div class="projection-card">
+                        <div class="proj-label">Weekly</div>
+                        <div class="proj-value" id="projWeekly">$0 (0)</div>
+                    </div>
+                    <div class="projection-card">
+                        <div class="proj-label">Monthly</div>
+                        <div class="proj-value" id="projMonthly">$0 (0)</div>
+                    </div>
+                    <div class="projection-card">
+                        <div class="proj-label">Yearly</div>
+                        <div class="proj-value" id="projYearly">$0 (0)</div>
+                    </div>
+                </div>
+                <div class="action-row">
+                    <button class="btn" onclick="highlightBest()">Highlight Best</button>
+                    <button class="btn btn-success" onclick="exportVisible()">Export</button>
+                    <button class="btn btn-secondary" onclick="resetAll()">Reset</button>
+                </div>
+            </div>
+
+            <div class="filters" id="activeFilters"></div>
+        </div>
+
+        <div class="results">
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3>Total Plans Available</h3>
+                    <div class="value" id="totalPlans">0</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Average Policies Needed</h3>
+                    <div class="value" id="avgPolicies">0</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Best Commission Rate</h3>
+                    <div class="value" id="bestRate">0%</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Lowest Policies Needed</h3>
+                    <div class="value" id="lowestPolicies">0</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="policiesTable">
+                    <thead>
+                        <tr>
+                            <th>Carrier</th>
+                            <th>Plan</th>
+                            <th>Monthly Premium</th>
+                            <th>Commission %</th>
+                            <th>Commission/Policy</th>
+                            <th>Policies for $10K</th>
+                            <th>Policies for Target</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Insurance policy data from CSV
+        const policyData = [
+            {carrier: "Corebridge", plan: "Level (SimpliNow Legacy Max)", premium: 80, compPercent: 152.0, commissionPerPolicy: 1459.2, policiesFor10k: 7},
+            {carrier: "Liberty", plan: "Preferred (SI)", premium: 80, compPercent: 145.0, commissionPerPolicy: 1392.0, policiesFor10k: 8},
+            {carrier: "Liberty", plan: "Standard (SI)", premium: 80, compPercent: 135.0, commissionPerPolicy: 1296.0, policiesFor10k: 8},
+            {carrier: "Aetna", plan: "Level (Std/Pref/Super Pref)", premium: 80, compPercent: 144.0, commissionPerPolicy: 1382.4, policiesFor10k: 8},
+            {carrier: "Aetna", plan: "Modified", premium: 80, compPercent: 134.0, commissionPerPolicy: 1286.4, policiesFor10k: 8},
+            {carrier: "Transamerica", plan: "Immediate Solution (Std/Pref)", premium: 80, compPercent: 138.0, commissionPerPolicy: 1324.8, policiesFor10k: 8},
+            {carrier: "RNA", plan: "Level (50–75)", premium: 80, compPercent: 140.0, commissionPerPolicy: 1344.0, policiesFor10k: 8},
+            {carrier: "AMAM", plan: "Immediate (0–79)", premium: 80, compPercent: 145.0, commissionPerPolicy: 1392.0, policiesFor10k: 8},
+            {carrier: "Americo", plan: "Eagle Premier Level (60–80)", premium: 80, compPercent: 130.0, commissionPerPolicy: 1248.0, policiesFor10k: 9},
+            {carrier: "RNA", plan: "Level (76–80)", premium: 80, compPercent: 125.0, commissionPerPolicy: 1200.0, policiesFor10k: 9},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (45–80)", premium: 80, compPercent: 125.0, commissionPerPolicy: 1200.0, policiesFor10k: 9},
+            {carrier: "AMAM", plan: "ROP/Graded (0–79)", premium: 80, compPercent: 130.0, commissionPerPolicy: 1248.0, policiesFor10k: 9},
+            {carrier: "Corebridge", plan: "Graded (SimpliNow Legacy)", premium: 80, compPercent: 107.0, commissionPerPolicy: 1027.2, policiesFor10k: 10},
+            {carrier: "Corebridge", plan: "Guaranteed Issue", premium: 80, compPercent: 105.0, commissionPerPolicy: 1008.0, policiesFor10k: 10},
+            {carrier: "Americo", plan: "Eagle Premier Level (50–59)", premium: 80, compPercent: 115.0, commissionPerPolicy: 1104.0, policiesFor10k: 10},
+            {carrier: "Americo", plan: "Eagle Premier Level (81–85)", premium: 80, compPercent: 115.0, commissionPerPolicy: 1104.0, policiesFor10k: 10},
+            {carrier: "RNA", plan: "Level (81–85)", premium: 80, compPercent: 105.0, commissionPerPolicy: 1008.0, policiesFor10k: 10},
+            {carrier: "AMAM", plan: "Immediate (80–85)", premium: 80, compPercent: 110.0, commissionPerPolicy: 1056.0, policiesFor10k: 10},
+            {carrier: "AMAM", plan: "ROP/Graded (80–85)", premium: 80, compPercent: 110.0, commissionPerPolicy: 1056.0, policiesFor10k: 10},
+            {carrier: "RNA", plan: "Graded (50–75)", premium: 80, compPercent: 95.0, commissionPerPolicy: 912.0, policiesFor10k: 11},
+            {carrier: "Liberty", plan: "Modified", premium: 80, compPercent: 90.0, commissionPerPolicy: 864.0, policiesFor10k: 12},
+            {carrier: "Transamerica", plan: "Easy Solution (Graded)", premium: 80, compPercent: 93.0, commissionPerPolicy: 892.8, policiesFor10k: 12},
+            {carrier: "RNA", plan: "Graded (76–80)", premium: 80, compPercent: 85.0, commissionPerPolicy: 816.0, policiesFor10k: 13},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (81–85)", premium: 80, compPercent: 85.0, commissionPerPolicy: 816.0, policiesFor10k: 13},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Graded (45–80)", premium: 80, compPercent: 85.0, commissionPerPolicy: 816.0, policiesFor10k: 13},
+            {carrier: "RNA", plan: "Graded (81–85)", premium: 80, compPercent: 75.0, commissionPerPolicy: 720.0, policiesFor10k: 14},
+            {carrier: "Corebridge", plan: "Level (SimpliNow Legacy Max)", premium: 50, compPercent: 152.0, commissionPerPolicy: 912.0, policiesFor10k: 11},
+            {carrier: "Liberty", plan: "Preferred (SI)", premium: 50, compPercent: 145.0, commissionPerPolicy: 870.0, policiesFor10k: 12},
+            {carrier: "Aetna", plan: "Level (Std/Pref/Super Pref)", premium: 50, compPercent: 144.0, commissionPerPolicy: 864.0, policiesFor10k: 12},
+            {carrier: "RNA", plan: "Level (50–75)", premium: 50, compPercent: 140.0, commissionPerPolicy: 840.0, policiesFor10k: 12},
+            {carrier: "AMAM", plan: "Immediate (0–79)", premium: 50, compPercent: 145.0, commissionPerPolicy: 870.0, policiesFor10k: 12},
+            {carrier: "Liberty", plan: "Standard (SI)", premium: 50, compPercent: 135.0, commissionPerPolicy: 810.0, policiesFor10k: 13},
+            {carrier: "Aetna", plan: "Modified", premium: 50, compPercent: 134.0, commissionPerPolicy: 804.0, policiesFor10k: 13},
+            {carrier: "Americo", plan: "Eagle Premier Level (60–80)", premium: 50, compPercent: 130.0, commissionPerPolicy: 780.0, policiesFor10k: 13},
+            {carrier: "Transamerica", plan: "Immediate Solution (Std/Pref)", premium: 50, compPercent: 138.0, commissionPerPolicy: 828.0, policiesFor10k: 13},
+            {carrier: "AMAM", plan: "ROP/Graded (0–79)", premium: 50, compPercent: 130.0, commissionPerPolicy: 780.0, policiesFor10k: 13},
+            {carrier: "RNA", plan: "Level (76–80)", premium: 50, compPercent: 125.0, commissionPerPolicy: 750.0, policiesFor10k: 14},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (45–80)", premium: 50, compPercent: 125.0, commissionPerPolicy: 750.0, policiesFor10k: 14},
+            {carrier: "Americo", plan: "Eagle Premier Level (50–59)", premium: 50, compPercent: 115.0, commissionPerPolicy: 690.0, policiesFor10k: 15},
+            {carrier: "Americo", plan: "Eagle Premier Level (81–85)", premium: 50, compPercent: 115.0, commissionPerPolicy: 690.0, policiesFor10k: 15},
+            {carrier: "Corebridge", plan: "Graded (SimpliNow Legacy)", premium: 50, compPercent: 107.0, commissionPerPolicy: 642.0, policiesFor10k: 16},
+            {carrier: "Corebridge", plan: "Guaranteed Issue", premium: 50, compPercent: 105.0, commissionPerPolicy: 630.0, policiesFor10k: 16},
+            {carrier: "RNA", plan: "Level (81–85)", premium: 50, compPercent: 105.0, commissionPerPolicy: 630.0, policiesFor10k: 16},
+            {carrier: "AMAM", plan: "Immediate (80–85)", premium: 50, compPercent: 110.0, commissionPerPolicy: 660.0, policiesFor10k: 16},
+            {carrier: "AMAM", plan: "ROP/Graded (80–85)", premium: 50, compPercent: 110.0, commissionPerPolicy: 660.0, policiesFor10k: 16},
+            {carrier: "Transamerica", plan: "Easy Solution (Graded)", premium: 50, compPercent: 93.0, commissionPerPolicy: 558.0, policiesFor10k: 18},
+            {carrier: "RNA", plan: "Graded (50–75)", premium: 50, compPercent: 95.0, commissionPerPolicy: 570.0, policiesFor10k: 18},
+            {carrier: "Liberty", plan: "Modified", premium: 50, compPercent: 90.0, commissionPerPolicy: 540.0, policiesFor10k: 19},
+            {carrier: "RNA", plan: "Graded (76–80)", premium: 50, compPercent: 85.0, commissionPerPolicy: 510.0, policiesFor10k: 20},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (81–85)", premium: 50, compPercent: 85.0, commissionPerPolicy: 510.0, policiesFor10k: 20},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Graded (45–80)", premium: 50, compPercent: 85.0, commissionPerPolicy: 510.0, policiesFor10k: 20},
+            {carrier: "RNA", plan: "Graded (81–85)", premium: 50, compPercent: 75.0, commissionPerPolicy: 450.0, policiesFor10k: 23},
+            {carrier: "Corebridge", plan: "Level (SimpliNow Legacy Max)", premium: 40, compPercent: 152.0, commissionPerPolicy: 729.6, policiesFor10k: 14},
+            {carrier: "Liberty", plan: "Preferred (SI)", premium: 40, compPercent: 145.0, commissionPerPolicy: 696.0, policiesFor10k: 15},
+            {carrier: "Aetna", plan: "Level (Std/Pref/Super Pref)", premium: 40, compPercent: 144.0, commissionPerPolicy: 691.2, policiesFor10k: 15},
+            {carrier: "RNA", plan: "Level (50–75)", premium: 40, compPercent: 140.0, commissionPerPolicy: 672.0, policiesFor10k: 15},
+            {carrier: "AMAM", plan: "Immediate (0–79)", premium: 40, compPercent: 145.0, commissionPerPolicy: 696.0, policiesFor10k: 15},
+            {carrier: "Liberty", plan: "Standard (SI)", premium: 40, compPercent: 135.0, commissionPerPolicy: 648.0, policiesFor10k: 16},
+            {carrier: "Aetna", plan: "Modified", premium: 40, compPercent: 134.0, commissionPerPolicy: 643.2, policiesFor10k: 16},
+            {carrier: "Transamerica", plan: "Immediate Solution (Std/Pref)", premium: 40, compPercent: 138.0, commissionPerPolicy: 662.4, policiesFor10k: 16},
+            {carrier: "Americo", plan: "Eagle Premier Level (60–80)", premium: 40, compPercent: 130.0, commissionPerPolicy: 624.0, policiesFor10k: 17},
+            {carrier: "RNA", plan: "Level (76–80)", premium: 40, compPercent: 125.0, commissionPerPolicy: 600.0, policiesFor10k: 17},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (45–80)", premium: 40, compPercent: 125.0, commissionPerPolicy: 600.0, policiesFor10k: 17},
+            {carrier: "AMAM", plan: "ROP/Graded (0–79)", premium: 40, compPercent: 130.0, commissionPerPolicy: 624.0, policiesFor10k: 17},
+            {carrier: "Americo", plan: "Eagle Premier Level (50–59)", premium: 40, compPercent: 115.0, commissionPerPolicy: 552.0, policiesFor10k: 19},
+            {carrier: "Americo", plan: "Eagle Premier Level (81–85)", premium: 40, compPercent: 115.0, commissionPerPolicy: 552.0, policiesFor10k: 19},
+            {carrier: "AMAM", plan: "Immediate (80–85)", premium: 40, compPercent: 110.0, commissionPerPolicy: 528.0, policiesFor10k: 19},
+            {carrier: "AMAM", plan: "ROP/Graded (80–85)", premium: 40, compPercent: 110.0, commissionPerPolicy: 528.0, policiesFor10k: 19},
+            {carrier: "Corebridge", plan: "Graded (SimpliNow Legacy)", premium: 40, compPercent: 107.0, commissionPerPolicy: 513.6, policiesFor10k: 20},
+            {carrier: "Corebridge", plan: "Guaranteed Issue", premium: 40, compPercent: 105.0, commissionPerPolicy: 504.0, policiesFor10k: 20},
+            {carrier: "RNA", plan: "Level (81–85)", premium: 40, compPercent: 105.0, commissionPerPolicy: 504.0, policiesFor10k: 20},
+            {carrier: "RNA", plan: "Graded (50–75)", premium: 40, compPercent: 95.0, commissionPerPolicy: 456.0, policiesFor10k: 22},
+            {carrier: "Transamerica", plan: "Easy Solution (Graded)", premium: 40, compPercent: 93.0, commissionPerPolicy: 446.4, policiesFor10k: 23},
+            {carrier: "Liberty", plan: "Modified", premium: 40, compPercent: 90.0, commissionPerPolicy: 432.0, policiesFor10k: 24},
+            {carrier: "RNA", plan: "Graded (76–80)", premium: 40, compPercent: 85.0, commissionPerPolicy: 408.0, policiesFor10k: 25},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (81–85)", premium: 40, compPercent: 85.0, commissionPerPolicy: 408.0, policiesFor10k: 25},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Graded (45–80)", premium: 40, compPercent: 85.0, commissionPerPolicy: 408.0, policiesFor10k: 25},
+            {carrier: "RNA", plan: "Graded (81–85)", premium: 40, compPercent: 75.0, commissionPerPolicy: 360.0, policiesFor10k: 28},
+            {carrier: "Corebridge", plan: "Level (SimpliNow Legacy Max)", premium: 30, compPercent: 152.0, commissionPerPolicy: 547.2, policiesFor10k: 19},
+            {carrier: "Liberty", plan: "Preferred (SI)", premium: 30, compPercent: 145.0, commissionPerPolicy: 522.0, policiesFor10k: 20},
+            {carrier: "Aetna", plan: "Level (Std/Pref/Super Pref)", premium: 30, compPercent: 144.0, commissionPerPolicy: 518.4, policiesFor10k: 20},
+            {carrier: "RNA", plan: "Level (50–75)", premium: 30, compPercent: 140.0, commissionPerPolicy: 504.0, policiesFor10k: 20},
+            {carrier: "AMAM", plan: "Immediate (0–79)", premium: 30, compPercent: 145.0, commissionPerPolicy: 522.0, policiesFor10k: 20},
+            {carrier: "Liberty", plan: "Standard (SI)", premium: 30, compPercent: 135.0, commissionPerPolicy: 486.0, policiesFor10k: 21},
+            {carrier: "Aetna", plan: "Modified", premium: 30, compPercent: 134.0, commissionPerPolicy: 482.4, policiesFor10k: 21},
+            {carrier: "Transamerica", plan: "Immediate Solution (Std/Pref)", premium: 30, compPercent: 138.0, commissionPerPolicy: 496.8, policiesFor10k: 21},
+            {carrier: "Americo", plan: "Eagle Premier Level (60–80)", premium: 30, compPercent: 130.0, commissionPerPolicy: 468.0, policiesFor10k: 22},
+            {carrier: "AMAM", plan: "ROP/Graded (0–79)", premium: 30, compPercent: 130.0, commissionPerPolicy: 468.0, policiesFor10k: 22},
+            {carrier: "RNA", plan: "Level (76–80)", premium: 30, compPercent: 125.0, commissionPerPolicy: 450.0, policiesFor10k: 23},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (45–80)", premium: 30, compPercent: 125.0, commissionPerPolicy: 450.0, policiesFor10k: 23},
+            {carrier: "Americo", plan: "Eagle Premier Level (50–59)", premium: 30, compPercent: 115.0, commissionPerPolicy: 414.0, policiesFor10k: 25},
+            {carrier: "Americo", plan: "Eagle Premier Level (81–85)", premium: 30, compPercent: 115.0, commissionPerPolicy: 414.0, policiesFor10k: 25},
+            {carrier: "Corebridge", plan: "Graded (SimpliNow Legacy)", premium: 30, compPercent: 107.0, commissionPerPolicy: 385.2, policiesFor10k: 26},
+            {carrier: "AMAM", plan: "Immediate (80–85)", premium: 30, compPercent: 110.0, commissionPerPolicy: 396.0, policiesFor10k: 26},
+            {carrier: "AMAM", plan: "ROP/Graded (80–85)", premium: 30, compPercent: 110.0, commissionPerPolicy: 396.0, policiesFor10k: 26},
+            {carrier: "Corebridge", plan: "Guaranteed Issue", premium: 30, compPercent: 105.0, commissionPerPolicy: 378.0, policiesFor10k: 27},
+            {carrier: "RNA", plan: "Level (81–85)", premium: 30, compPercent: 105.0, commissionPerPolicy: 378.0, policiesFor10k: 27},
+            {carrier: "Transamerica", plan: "Easy Solution (Graded)", premium: 30, compPercent: 93.0, commissionPerPolicy: 334.8, policiesFor10k: 30},
+            {carrier: "RNA", plan: "Graded (50–75)", premium: 30, compPercent: 95.0, commissionPerPolicy: 342.0, policiesFor10k: 30},
+            {carrier: "Liberty", plan: "Modified", premium: 30, compPercent: 90.0, commissionPerPolicy: 324.0, policiesFor10k: 31},
+            {carrier: "RNA", plan: "Graded (76–80)", premium: 30, compPercent: 85.0, commissionPerPolicy: 306.0, policiesFor10k: 33},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Level (81–85)", premium: 30, compPercent: 85.0, commissionPerPolicy: 306.0, policiesFor10k: 33},
+            {carrier: "Mutual of Omaha", plan: "Living Promise Graded (45–80)", premium: 30, compPercent: 85.0, commissionPerPolicy: 306.0, policiesFor10k: 33},
+            {carrier: "RNA", plan: "Graded (81–85)", premium: 30, compPercent: 75.0, commissionPerPolicy: 270.0, policiesFor10k: 38}
+        ];
+
+        let filteredData = [...policyData];
+        let targetCommission = 10000;
+
+        // Initialize the application
+        function init() {
+            populateFilters();
+            updateTable();
+            updateSummary();
+            setupEventListeners();
+        }
+
+        // Populate filter dropdowns
+        function populateFilters() {
+            const carriers = [...new Set(policyData.map(p => p.carrier))].sort();
+            const plans = [...new Set(policyData.map(p => p.plan))].sort();
+            
+            const carrierSelect = document.getElementById('carrierFilter');
+            const planSelect = document.getElementById('planFilter');
+            
+            carriers.forEach(carrier => {
+                const option = document.createElement('option');
+                option.value = carrier;
+                option.textContent = carrier;
+                carrierSelect.appendChild(option);
+            });
+            
+            plans.forEach(plan => {
+                const option = document.createElement('option');
+                option.value = plan;
+                option.textContent = plan;
+                planSelect.appendChild(option);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('carrierFilter').addEventListener('change', filterData);
+            document.getElementById('planFilter').addEventListener('change', filterData);
+            document.getElementById('premiumFilter').addEventListener('change', filterData);
+            document.getElementById('targetCommission').addEventListener('input', function() {
+                targetCommission = parseFloat(this.value) || 10000;
+                updateTable();
+                updateSummary();
+                updateProjections();
+            });
+        }
+
+        // Filter data based on selected criteria
+        function filterData() {
+            const carrierFilter = document.getElementById('carrierFilter').value;
+            const planFilter = document.getElementById('planFilter').value;
+            const premiumFilter = document.getElementById('premiumFilter').value;
+            
+            filteredData = policyData.filter(policy => {
+                const carrierMatch = !carrierFilter || policy.carrier === carrierFilter;
+                const planMatch = !planFilter || policy.plan === planFilter;
+                const premiumMatch = !premiumFilter || policy.premium === parseInt(premiumFilter);
+                
+                return carrierMatch && planMatch && premiumMatch;
+            });
+            
+            updateTable();
+            updateSummary();
+            updateActiveFilters();
+        }
+
+        // Update active filters display
+        function updateActiveFilters() {
+            const activeFilters = document.getElementById('activeFilters');
+            activeFilters.innerHTML = '';
+            
+            const carrierFilter = document.getElementById('carrierFilter').value;
+            const planFilter = document.getElementById('planFilter').value;
+            const premiumFilter = document.getElementById('premiumFilter').value;
+            
+            if (carrierFilter) {
+                addFilterChip('Carrier: ' + carrierFilter, 'carrierFilter');
+            }
+            if (planFilter) {
+                addFilterChip('Plan: ' + planFilter, 'planFilter');
+            }
+            if (premiumFilter) {
+                addFilterChip('Premium: $' + premiumFilter, 'premiumFilter');
+            }
+        }
+
+        // Add filter chip
+        function addFilterChip(text, filterId) {
+            const chip = document.createElement('div');
+            chip.className = 'filter-chip';
+            chip.innerHTML = `
+                ${text}
+                <span class="remove" onclick="removeFilter('${filterId}')">&times;</span>
+            `;
+            document.getElementById('activeFilters').appendChild(chip);
+        }
+
+        // Remove filter
+        function removeFilter(filterId) {
+            document.getElementById(filterId).value = '';
+            filterData();
+        }
+
+        // Calculate policies needed for target commission
+        function calculateTargetPolicies() {
+            targetCommission = parseFloat(document.getElementById('targetCommission').value) || 10000;
+            updateTable();
+            updateSummary();
+            updateProjections();
+            document.getElementById('projectionPanel').style.display = 'block';
+        }
+
+        function bestOption(data) {
+            if (!data || data.length === 0) return null;
+            const sorted = [...data].sort((a, b) => (targetCommission / a.commissionPerPolicy) - (targetCommission / b.commissionPerPolicy));
+            return sorted[0];
+        }
+
+        function updateProjections() {
+            const best = bestOption(filteredData);
+            const daily = targetCommission / 7;
+            const weekly = targetCommission;
+            const monthly = targetCommission * 4.33;
+            const yearly = targetCommission * 52;
+            if (!best) {
+                document.getElementById('projDaily').textContent = '$0 (0)';
+                document.getElementById('projWeekly').textContent = '$0 (0)';
+                document.getElementById('projMonthly').textContent = '$0 (0)';
+                document.getElementById('projYearly').textContent = '$0 (0)';
+                return;
+            }
+            const pDaily = Math.ceil(daily / best.commissionPerPolicy);
+            const pWeekly = Math.ceil(weekly / best.commissionPerPolicy);
+            const pMonthly = Math.ceil(monthly / best.commissionPerPolicy);
+            const pYearly = Math.ceil(yearly / best.commissionPerPolicy);
+            document.getElementById('projDaily').textContent = `$${daily.toLocaleString()} (${pDaily})`;
+            document.getElementById('projWeekly').textContent = `$${weekly.toLocaleString()} (${pWeekly})`;
+            document.getElementById('projMonthly').textContent = `$${monthly.toLocaleString()} (${pMonthly})`;
+            document.getElementById('projYearly').textContent = `$${yearly.toLocaleString()} (${pYearly})`;
+        }
+
+        function highlightBest() {
+            const tbody = document.getElementById('tableBody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            rows.forEach(r => r.classList.remove('highlight'));
+            if (!filteredData.length) return;
+            const best = bestOption(filteredData);
+            const idx = filteredData.indexOf(best);
+            const sorted = [...filteredData].sort((a, b) => {
+                const aTarget = Math.ceil(targetCommission / a.commissionPerPolicy);
+                const bTarget = Math.ceil(targetCommission / b.commissionPerPolicy);
+                return aTarget - bTarget;
+            });
+            const bestIdx = sorted.findIndex(p => p === best);
+            if (bestIdx >= 0 && rows[bestIdx]) {
+                rows[bestIdx].classList.add('highlight');
+                rows[bestIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function exportVisible() {
+            const tbody = document.getElementById('tableBody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const csv = [['Carrier','Plan','Monthly Premium','Commission %','Commission/Policy','Policies for $10K','Policies for Target']];
+            rows.forEach(r => {
+                const cells = Array.from(r.children).map(td => td.textContent.replace(/[$,%]/g, ''));
+                if (cells.length) csv.push(cells);
+            });
+            const blob = new Blob([csv.map(row => row.map(x => `"${x}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `insurance_calculator_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        function resetAll() {
+            document.getElementById('carrierFilter').value = '';
+            document.getElementById('planFilter').value = '';
+            document.getElementById('premiumFilter').value = '';
+            document.getElementById('targetCommission').value = 10000;
+            targetCommission = 10000;
+            filterData();
+            updateProjections();
+            document.getElementById('projectionPanel').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('targetCommission').addEventListener('input', () => {
+                targetCommission = parseFloat(document.getElementById('targetCommission').value) || 10000;
+                updateTable();
+                updateSummary();
+                updateProjections();
+            });
+        });
+    </script>
+</body>
+</html>
